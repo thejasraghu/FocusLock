@@ -67,7 +67,8 @@ class AppLimitViewModel @Inject constructor(
             loading = false,
             packageName = packageName,
             appName = label,
-            enabled = app?.isSelected ?: true,
+            // Opening this screen means "set a limit": start enabled even if the app isn't limited yet.
+            enabled = true,
             hours = limit / 60,
             minutes = limit % 60,
             allowedInFocus = app?.allowedInFocus ?: false,

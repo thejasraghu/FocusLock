@@ -102,7 +102,7 @@ sleep 2
 tap "Downloaded apps" || tap "Installed apps" || true
 tap "FocusLock app blocker" || true
 tap "Use FocusLock app blocker" || tap "FocusLock app blocker" || true
-tap "Allow" || true
+tap "Allow" || { tap "OFF" && tap "OK"; } || true
 sleep 2
 if a11y_enabled; then pass "Accessibility service enabled through Settings UI"; else
   log "Settings UI path not found on this image; enabling the service with adb instead"
@@ -137,7 +137,7 @@ shot 06-apps-search
 tap "Set limit for $TARGET_LABEL"
 expect "Limit this app" exact 8 "Limit configuration screen shown"
 LIMIT_TEXT=""
-for frac in 0.05 0.07 0.09 0.11; do
+for frac in 0.03 0.045 0.06 0.08 0.10; do
   dump
   read -r x1 y1 x2 y2 < <(python3 "$UI" bounds "$OUT/ui.xml" android.widget.SeekBar class)
   if [ -z "${x1:-}" ]; then break; fi
@@ -183,13 +183,17 @@ if foreground | grep -q "BlockActivity"; then pass "Re-opening the blocked app s
 # ---- 6. Wrong PIN, then PIN override -------------------------------------------------------------
 tap "Unlock with PIN"
 has "Continue" exact 4 && tap "Continue"
-expect "Unlock $TARGET_LABEL" exact 6 "PIN override pad shown"
-for d in 1 3 5 7; do tap "$d"; done; tap "Confirm PIN"
-expect "Wrong PIN" contains 6 "Wrong PIN is rejected"
-shot 10-wrong-pin
-enter_pin
-sleep 5
-if foreground | grep -q "$TARGET_PKG"; then pass "Correct PIN grants a temporary unlock and opens the app"; else fail "App did not open after correct PIN: $(foreground)"; fi
+if has "Unlock $TARGET_LABEL" exact 6; then
+  pass "PIN override pad shown"
+  for d in 1 3 5 7; do tap "$d"; done; tap "Confirm PIN"
+  expect "Wrong PIN" contains 6 "Wrong PIN is rejected"
+  shot 10-wrong-pin
+  enter_pin
+  sleep 5
+  if foreground | grep -q "$TARGET_PKG"; then pass "Correct PIN grants a temporary unlock and opens the app"; else fail "App did not open after correct PIN: $(foreground)"; fi
+else
+  fail "PIN override pad shown (did not see 'Unlock $TARGET_LABEL')"
+fi
 shot 11-after-override
 
 # ---- 7. Main screens -----------------------------------------------------------------------------

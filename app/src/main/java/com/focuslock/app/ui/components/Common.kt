@@ -118,12 +118,12 @@ fun FocusCard(
     val shape = RoundedCornerShape(24.dp)
     val colors = CardDefaults.cardColors(containerColor = containerColor)
     if (onClick != null) {
-        Card(onClick = onClick, modifier = modifier, shape = shape, colors = colors) {
-            Column(Modifier.padding(contentPadding), content = content)
+        Card(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = shape, colors = colors) {
+            Column(Modifier.fillMaxWidth().padding(contentPadding), content = content)
         }
     } else {
-        Card(modifier = modifier, shape = shape, colors = colors) {
-            Column(Modifier.padding(contentPadding), content = content)
+        Card(modifier = modifier.fillMaxWidth(), shape = shape, colors = colors) {
+            Column(Modifier.fillMaxWidth().padding(contentPadding), content = content)
         }
     }
 }
