@@ -14,7 +14,8 @@ FocusLock is a native Android app for digital wellbeing. You give each app a dai
 | Architecture | MVVM · Hilt DI · Coroutines/Flow |
 | Storage | Room 2.6.1 (usage, apps, settings, unlock history, block events) · DataStore (preferences) |
 | System APIs | UsageStatsManager · AccessibilityService · WorkManager · Android Keystore |
-| Build | AGP 8.7.3 · Gradle 8.11.1 · compileSdk/targetSdk 35 · **minSdk 26 (Android 8.0)** |
+| Build | AGP 8.10.1 · Gradle 8.11.1 · compileSdk/targetSdk 36 (Google Play requirement) · **minSdk 26 (Android 8.0)** |
+| Package | `com.thejasraghu.focuslock` |
 
 ---
 
@@ -35,7 +36,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ### Option C: GitHub Actions (no Android Studio needed)
-Push this folder to a GitHub repository. `.github/workflows/build-apk.yml` runs the unit tests and builds both APKs. Download **FocusLock-debug-apk** from the run's *Artifacts* section.
+Every push to `main` runs `.github/workflows/build-apk.yml`. It runs the unit tests, builds the debug APK and the release APK/AAB, and runs an end-to-end test on Android 14 and Android 8 emulators. Download `FocusLock-debug.apk` from the **latest-build** release. Emulator screenshots and test results are in the **e2e-api-34** and **e2e-api-26** releases.
 
 ### Installing the APK file on your phone
 1. Copy `app-debug.apk` to the phone (Drive, USB, Telegram-to-self…) and tap it.
@@ -139,4 +140,4 @@ app/src/main/java/com/focuslock/app/
 └── ui/               theme · components (charts, PIN pad, gate) · navigation · screens/*
 ```
 
-Testing instructions are in [TESTING.md](TESTING.md).
+Testing instructions are in [TESTING.md](TESTING.md). Google Play publishing steps, store listing text and policy answers are in [play-store/PLAY_STORE.md](play-store/PLAY_STORE.md). The privacy policy is at https://thejasraghu.github.io/FocusLock/privacy-policy.html.

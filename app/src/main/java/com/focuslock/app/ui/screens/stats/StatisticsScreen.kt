@@ -23,8 +23,8 @@ import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.TrendingDown
-import androidx.compose.material.icons.rounded.TrendingUp
+import androidx.compose.material.icons.automirrored.rounded.TrendingDown
+import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -289,7 +289,7 @@ private fun SummaryCard(state: StatsState) {
                 val down = change <= 0
                 val color = if (down) SuccessGreen else DangerRed
                 Icon(
-                    if (down) Icons.Rounded.TrendingDown else Icons.Rounded.TrendingUp,
+                    if (down) Icons.AutoMirrored.Rounded.TrendingDown else Icons.AutoMirrored.Rounded.TrendingUp,
                     contentDescription = null,
                     tint = color,
                     modifier = Modifier.size(18.dp),

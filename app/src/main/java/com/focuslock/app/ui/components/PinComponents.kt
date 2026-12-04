@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Backspace
+import androidx.compose.material.icons.automirrored.rounded.Backspace
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.CircularProgressIndicator
@@ -113,7 +113,7 @@ fun PinKeypad(
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.fillMaxWidth()) {
             Box(Modifier.weight(1f).aspectRatio(1.6f), contentAlignment = Alignment.Center) {
                 IconButton(onClick = onBackspace, enabled = enabled, modifier = Modifier.size(56.dp)) {
-                    Icon(Icons.Rounded.Backspace, contentDescription = "Delete digit")
+                    Icon(Icons.AutoMirrored.Rounded.Backspace, contentDescription = "Delete digit")
                 }
             }
             DigitKey('0', enabled, Modifier.weight(1f)) {

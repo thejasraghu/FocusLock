@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusLock — Privacy Policy</title>
+<style>
+  :root { --indigo:#5146E5; --navy:#101426; --text:#1d2035; --muted:#5b6078; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--text); background:#f6f7fb; line-height:1.6; }
+  header { background: linear-gradient(135deg, var(--navy), var(--indigo)); color:#fff; padding:48px 20px 40px; }
+  header .wrap, main { max-width: 760px; margin: 0 auto; }
+  header h1 { margin:0 0 6px; font-size: 2rem; }
+  header p { margin:0; opacity:.85; }
+  main { padding: 28px 20px 60px; }
+  section { background:#fff; border-radius:18px; padding:22px 24px; margin:0 0 16px; box-shadow: 0 1px 2px rgba(16,20,38,.06); }
+  h2 { font-size:1.15rem; margin:0 0 8px; color:var(--navy); }
+  ul { padding-left: 1.2rem; margin: 8px 0 0; }
+  li { margin: 4px 0; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  a { color: var(--indigo); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>FocusLock Privacy Policy</h1>
+    <p>Effective 4 December 2026 · Applies to the FocusLock Android app (package com.thejasraghu.focuslock)</p>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Summary</h2>
+    <p>FocusLock helps you limit how long you use apps on your own phone. Everything it needs is processed and stored only on your device.
+      FocusLock does not collect, upload, sell or share any personal data. The app does not request internet access, so it cannot send data anywhere.</p>
+  </section>
+
+  <section>
+    <h2>Information the app uses on your device</h2>
+    <ul>
+      <li><strong>App usage time</strong> (through Android's Usage Access permission): how long each app was in the foreground, used to enforce the daily limits you set and to draw your statistics.</li>
+      <li><strong>Which app is currently open</strong> (through the Accessibility Service API): only the package name of the app in front, used to show the block screen when that app's limit is used up or it isn't allowed during Focus Mode.</li>
+      <li><strong>List of installed apps</strong>: names and icons of apps with a launcher icon, so you can choose which ones to limit.</li>
+      <li><strong>Your settings</strong>: limits, Focus Mode sessions, a history of PIN overrides and blocked opens, and notification preferences.</li>
+      <li><strong>Your PIN</strong>: never stored. FocusLock keeps only a salted, one-way hash of it, encrypted with a key held in the Android Keystore.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Accessibility Service API</h2>
+    <p>FocusLock uses the AccessibilityService API solely to know which app has come to the foreground, so it can block apps according to the rules you created.
+      It does not read screen content, text you type, passwords, messages, or anything inside other apps, and it does not perform actions on your behalf other than
+      returning to the home screen when a blocked app is opened. Before you enable the service, the app shows a disclosure and asks for your consent.
+      You can turn the service off at any time in Settings &gt; Accessibility.</p>
+  </section>
+
+  <section>
+    <h2>Sharing and third parties</h2>
+    <p>FocusLock contains no advertising, analytics, crash-reporting or tracking SDKs. No data is shared with the developer or any third party.
+      App data is excluded from Android cloud backup and device-to-device transfer.</p>
+  </section>
+
+  <section>
+    <h2>Data retention and deletion</h2>
+    <p>Data stays on your device until you delete it. Daily usage history older than about 400 days is removed automatically.
+      You can delete all FocusLock data at any time with Settings &gt; Apps &gt; FocusLock &gt; Storage &gt; Clear data, or by uninstalling the app.</p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>FocusLock is not directed at children under 13 and does not knowingly collect information from anyone.</p>
+  </section>
+
+  <section>
+    <h2>Changes and contact</h2>
+    <p>If this policy changes, the updated version will be published at this address with a new effective date.
+      Questions: open an issue at <a href="https://github.com/thejasraghu/FocusLock/issues">github.com/thejasraghu/FocusLock/issues</a>.</p>
+    <p class="muted">FocusLock is an independent app and is not affiliated with Google or the makers of the apps it can limit.</p>
+  </section>
+</main>
+</body>
+</html>

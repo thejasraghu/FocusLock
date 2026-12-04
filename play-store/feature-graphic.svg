@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101426"/><stop offset="0.6" stop-color="#1B1F4B"/><stop offset="1" stop-color="#5146E5"/></linearGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5146E5"/><stop offset="1" stop-color="#3182CE"/></linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <circle cx="880" cy="90" r="160" fill="#3182CE" fill-opacity="0.12"/>
+  <circle cx="960" cy="440" r="120" fill="#5146E5" fill-opacity="0.18"/>
+  <g transform="translate(96,130) scale(2.22)">
+    <circle cx="54" cy="54" r="54" fill="url(#logo)"/>
+    <circle cx="54" cy="54" r="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3"/>
+    <path d="M45,50 L45,43 A9,9 0 0,1 63,43 L63,50" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M42,49 L66,49 A5,5 0 0,1 71,54 L71,72 A5,5 0 0,1 66,77 L42,77 A5,5 0 0,1 37,72 L37,54 A5,5 0 0,1 42,49 Z" fill="#FFFFFF"/>
+    <circle cx="54" cy="61" r="4" fill="#5146E5"/><rect x="52.5" y="62" width="3" height="7" fill="#5146E5"/>
+  </g>
+  <text x="400" y="225" font-family="DM Sans" font-weight="700" font-size="84" fill="#FFFFFF">FocusLock</text>
+  <text x="403" y="285" font-family="DM Sans" font-size="32" fill="#FFFFFF" fill-opacity="0.85">Daily app limits that actually hold.</text>
+  <g font-family="DM Sans" font-size="22" fill="#FFFFFF">
+    <rect x="403" y="320" rx="18" width="150" height="40" fill="#22C55E" fill-opacity="0.22"/><text x="423" y="347">Time limits</text>
+    <rect x="565" y="320" rx="18" width="176" height="40" fill="#F59E0B" fill-opacity="0.22"/><text x="585" y="347">PIN overrides</text>
+    <rect x="753" y="320" rx="18" width="160" height="40" fill="#5146E5" fill-opacity="0.45"/><text x="773" y="347">Focus Mode</text>
+  </g>
+</svg>

@@ -22,8 +22,8 @@ import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CenterFocusStrong
 import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.TrendingDown
-import androidx.compose.material.icons.rounded.TrendingUp
+import androidx.compose.material.icons.automirrored.rounded.TrendingDown
+import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -218,7 +218,7 @@ private fun HeroCard(state: DashboardState) {
                             .padding(horizontal = 10.dp, vertical = 4.dp),
                     ) {
                         Icon(
-                            if (down) Icons.Rounded.TrendingDown else Icons.Rounded.TrendingUp,
+                            if (down) Icons.AutoMirrored.Rounded.TrendingDown else Icons.AutoMirrored.Rounded.TrendingUp,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp),

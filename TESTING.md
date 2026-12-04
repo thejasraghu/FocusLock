@@ -5,6 +5,7 @@
 | Command | What it covers |
 |---|---|
 | `./gradlew testDebugUnitTest` | `UsageCalculatorTest` (11 cases: sessions, activity hand-off inside an app, missing pause events, screen off, keyguard/shutdown, midnight clipping, open sessions), `TimeUtilsTest` (23-hour and 25-hour DST days, local midnight, formatting), `PinHasherTest` (PIN format, weak PINs, salted hash, corrupt data, lockout back-off) |
+| CI: `.github/scripts/e2e.sh` | Runs on Android 14 and 8 emulators on every push: onboarding, accessibility disclosure, PIN creation, setting a 1–4 minute limit, automatic block when time runs out, block on reopen, wrong-PIN rejection, PIN override, dashboard/stats/focus/settings screens, crash check |
 | `./gradlew connectedDebugAndroidTest` | `DatabaseTest` on a device or emulator: Room day replacement, selected apps, override history |
 
 > Tip: for quick manual tests, set a limit of **1–2 minutes** so you don't have to wait half an hour.

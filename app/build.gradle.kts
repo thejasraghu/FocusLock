@@ -20,7 +20,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.focuslock.app"
+        applicationId = "com.thejasraghu.focuslock"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
