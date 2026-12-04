@@ -140,4 +140,4 @@ app/src/main/java/com/focuslock/app/
 └── ui/               theme · components (charts, PIN pad, gate) · navigation · screens/*
 ```
 
-Testing instructions are in [TESTING.md](TESTING.md). Google Play publishing steps, store listing text and policy answers are in [play-store/PLAY_STORE.md](play-store/PLAY_STORE.md). The privacy policy is at https://thejasraghu.github.io/FocusLock/privacy-policy.html.
+Testing instructions are in [TESTING.md](TESTING.md). Google Play publishing steps, store listing text and policy answers are in [play-store/PLAY_STORE.md](play-store/PLAY_STORE.md). The privacy policy is [PRIVACY.md](PRIVACY.md) (also published at https://thejasraghu.github.io/FocusLock/privacy-policy.html once GitHub Pages is on).

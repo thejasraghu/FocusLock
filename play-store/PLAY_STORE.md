@@ -7,7 +7,7 @@ Everything here is ready to copy and paste into Play Console. The steps marked *
 | Package name | `com.thejasraghu.focuslock` |
 | App bundle | `FocusLock-1.0.0-release.aab`, signed with the upload key |
 | Upload key | `focuslock-upload.jks` + `keystore.properties`. **Back these up privately. Never put them on GitHub.** |
-| Privacy policy URL | https://thejasraghu.github.io/FocusLock/privacy-policy.html |
+| Privacy policy URL | https://github.com/thejasraghu/FocusLock/blob/main/PRIVACY.md (or, after you turn on GitHub Pages: https://thejasraghu.github.io/FocusLock/privacy-policy.html) |
 | Target API | 36 (Android 16), which Play requires for new apps since 31 Aug 2026 |
 | Store icon / feature graphic | `play-store/icon-512.png`, `play-store/feature-graphic-1024x500.png` |
 
@@ -83,7 +83,7 @@ FocusLock also needs Usage Access to measure how long each app is used. Both per
 
 | Section | Answer |
 |---|---|
-| **Privacy policy** | https://thejasraghu.github.io/FocusLock/privacy-policy.html |
+| **Privacy policy** | https://github.com/thejasraghu/FocusLock/blob/main/PRIVACY.md |
 | **App access** | *All functionality is available without special access.* Note for reviewers: "No login. On first launch, create any 4–6 digit PIN (for example 4829). Grant Usage access and the FocusLock accessibility service when asked." |
 | **Ads** | No, my app does not contain ads |
 | **Content rating** | Category **Utility, Productivity, Communication or Other**. Answer **No** to every question (no violence, sexuality, gambling, user interaction, location sharing, or purchases). Expected rating: Everyone / 3+ |
