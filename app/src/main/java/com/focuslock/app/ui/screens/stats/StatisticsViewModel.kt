@@ -133,6 +133,8 @@ class StatisticsViewModel @Inject constructor(
                     limitMinutes = limits[pkg],
                 )
             }
+            // Hidden system components have no visible label; they still count toward total screen time.
+            .filter { it.label != it.packageName }
             .sortedByDescending { it.totalMs }
             .take(10)
 

@@ -101,8 +101,12 @@ class DashboardViewModel @Inject constructor(
         val names = apps.associate { it.packageName to it.appName }
         val topApps = visibleUsage.entries
             .sortedByDescending { it.value }
-            .take(5)
+            .asSequence()
             .map { (pkg, ms) -> AppUsageRow(pkg, names[pkg] ?: appRepository.labelFor(pkg), ms, limits[pkg]) }
+            // Hidden system components have no visible label; they still count toward total screen time.
+            .filter { it.label != it.packageName }
+            .take(5)
+            .toList()
 
         val yesterdayTotal = usageRepository.range(today.minusDays(1), today.minusDays(1))
             .sumOf { it.totalUsageSeconds } * TimeUtils.SECOND_MS

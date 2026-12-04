@@ -210,6 +210,9 @@ if has "Unlock $TARGET_LABEL" exact 6; then
   if foreground | grep -q "$TARGET_PKG"; then pass "Correct PIN grants a temporary unlock and opens the app"; else fail "App did not open after correct PIN: $(foreground)"; fi
 else
   fail "PIN override pad shown (did not see 'Unlock $TARGET_LABEL')"
+  shot 10-pin-pad-missing
+  python3 "$UI" texts "$OUT/ui.xml" | head -30 | sed 's/^/    /' >> "$OUT/summary.txt"
+  adb shell dumpsys window windows | grep -E "Window #|mCurrentFocus|mFocusedApp" | head -12 | sed 's/^/    /' >> "$OUT/summary.txt"
 fi
 shot 11-after-override
 
@@ -217,6 +220,7 @@ shot 11-after-override
 adb shell input keyevent KEYCODE_HOME
 sleep 1
 open_focuslock
+tap "Today" || true
 expect "Screen time today" exact 10 "Dashboard shows today's usage"
 expect "Blocked" exact 3 "Dashboard marks the app as blocked"
 shot 12-dashboard
