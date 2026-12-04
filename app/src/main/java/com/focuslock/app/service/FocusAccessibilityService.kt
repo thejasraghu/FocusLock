@@ -47,7 +47,7 @@ import javax.inject.Inject
  * 2. While a limited app is in front, it re-checks usage on a smart schedule: exactly when the limit
  *    will run out, at the 5- and 1-minute warnings, when an override expires, and at least every
  *    60 seconds (between full recomputations from UsageStatsManager it extrapolates elapsed time).
- * 3. When an app is restricted it sends the user home and shows the full-screen [BlockActivity].
+ * 3. When an app is restricted it shows the full-screen [BlockActivity] on top of it.
  *
  * An enabled AccessibilityService is kept alive and bound by the system, so no foreground service
  * or wake locks are needed; nothing runs while no limited app is open.
@@ -220,7 +220,8 @@ class FocusAccessibilityService : AccessibilityService() {
         val now = System.currentTimeMillis()
 
         // Always enforce, even if we just did: the user may have re-opened the app immediately.
-        performGlobalAction(GLOBAL_ACTION_HOME)
+        // The block screen opens directly on top of the app (its own task). We deliberately do NOT send a
+        // GLOBAL_ACTION_HOME first: that triggers Android's ~5 s "app switch" protection and delays the block.
         BlockActivity.launch(this, pkg, reason)
 
         // Side effects (history, notifications) are de-duplicated for rapid re-opens.

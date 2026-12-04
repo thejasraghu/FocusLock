@@ -22,6 +22,14 @@ fail() { FAIL=$((FAIL + 1)); log "FAIL: $*"; }
 dump() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+  # Slow CI emulators sometimes show "<system app> isn't responding" dialogs; dismiss them with "Wait".
+  if python3 "$UI" has "$OUT/ui.xml" "isn't responding" contains; then
+    local xy
+    xy=$(python3 "$UI" center "$OUT/ui.xml" "Wait" exact)
+    if [ -n "$xy" ]; then adb shell input tap $xy; log "dismissed a system 'isn't responding' dialog"; sleep 2; fi
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+  fi
 }
 # has TEXT [mode] [tries]
 has() {
@@ -66,6 +74,15 @@ adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+# Let the freshly booted emulator settle (launcher, Play services) before driving the UI.
+for _ in $(seq 1 30); do
+  [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break
+  sleep 2
+done
+sleep 25
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+dump
 
 if adb install -r -g "$APK" >/dev/null; then pass "APK installs"; else fail "APK install"; exit 1; fi
 adb shell appops set "$PKG" GET_USAGE_STATS allow

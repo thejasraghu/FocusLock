@@ -18,7 +18,7 @@ FocusLock helps you limit how long you use apps on your own phone. Everything it
 
 ## Accessibility Service API
 
-FocusLock uses the AccessibilityService API solely to know which app has come to the foreground, so it can block apps according to the rules you created. It does not read screen content, text you type, passwords, messages, or anything inside other apps, and it does not perform actions on your behalf other than returning to the home screen when a blocked app is opened. Before you enable the service, the app shows a disclosure and asks for your consent. You can turn the service off at any time in Settings > Accessibility.
+FocusLock uses the AccessibilityService API solely to know which app has come to the foreground, so it can block apps according to the rules you created. It does not read screen content, text you type, passwords, messages, or anything inside other apps, and it does not perform any actions on your behalf. Before you enable the service, the app shows a disclosure and asks for your consent. You can turn the service off at any time in Settings > Accessibility.
 
 ## Sharing and third parties
 

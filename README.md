@@ -75,7 +75,7 @@ Apps installed from the Play Store don't hit this step.
  AccessibilityService (window changes) ─► RestrictionEngine.evaluate(pkg)
         │                                 limit · usage · overrides · Focus Mode
         │                                           │
-        └─ blocked? ─► GLOBAL_ACTION_HOME + BlockActivity (full screen, countdown, PIN)
+        └─ blocked? ─► BlockActivity on top (full screen, countdown, PIN)
 ```
 
 - **Foreground detection.** `FocusAccessibilityService` listens only to `TYPE_WINDOW_STATE_CHANGED`, with `canRetrieveWindowContent=false`. It ignores keyboards, the status bar and pop-ups that aren't activities.
