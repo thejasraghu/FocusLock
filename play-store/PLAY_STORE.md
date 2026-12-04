@@ -75,7 +75,7 @@ FocusLock also needs Usage Access to measure how long each app is used. Both per
 **Graphics**
 - App icon: `play-store/icon-512.png`
 - Feature graphic: `play-store/feature-graphic-1024x500.png`
-- **Phone screenshots (you)**: at least 2, ideally 4–6. Install the app and take screenshots of the Dashboard, Apps, the block screen, Focus Mode and Statistics.
+- Phone screenshots: the six images in `screenshots/` from the store kit (1080×2160, taken from the app running on an Android 14 emulator). Upload all six in order.
 
 **Category**: Productivity · **Tags**: Productivity, Digital wellbeing (if offered) · **Contact email**: your email (shown publicly)
 
@@ -105,11 +105,11 @@ FocusLock also needs Usage Access to measure how long each app is used. Both per
 FocusLock is **not** an accessibility tool (`isAccessibilityTool` is not set). Complete the declaration:
 - **Core functionality using the API**: *"FocusLock is a digital-wellbeing app blocker. The user sets daily time limits for chosen apps and optional Focus Mode sessions. The AccessibilityService listens only to TYPE_WINDOW_STATE_CHANGED events to read the package name of the app in the foreground. When that app has exhausted its user-defined daily limit, or is not on the user's allowed list during Focus Mode, FocusLock opens its own full-screen block screen on top of it. The service performs no actions on the user's behalf (no gestures, clicks or global actions). canRetrieveWindowContent is false; no screen content, keystrokes or personal data are read, stored off-device or shared. The app has no INTERNET permission."*
 - **Prominent disclosure**: shown in-app on the Permissions screen. Tapping *Open Accessibility settings* first opens the dialog "FocusLock uses the Accessibility Service API", which explains the purpose and data use and needs an explicit **Agree** tap.
-- **Video (you)**: record a 30–60 second screen recording on your phone and upload it to YouTube as **Unlisted**. Show:
+- **Video**: `accessibility-declaration-video.mp4` in the store kit is a 64-second recording of exactly this flow, made on an Android 14 emulator. **(you)** Upload it to YouTube as **Unlisted** and paste the link into the declaration. It shows:
   1. Opening FocusLock → Onboarding → *Get started* → Permissions screen
   2. Tapping *Open Accessibility settings* → the disclosure dialog → **Agree**
   3. Enabling *FocusLock app blocker* in Android Accessibility settings
-  4. Setting a 1-minute limit on an app, using it, and the block screen appearing
+  4. Returning to FocusLock with both permissions shown as granted
 
 ## 5. Upload the build: closed testing (you)
 1. **Test and release → Testing → Closed testing → Create track** (or use the default *Alpha* track).
