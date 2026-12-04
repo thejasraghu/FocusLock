@@ -1,0 +1,75 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Release artifacts are left unsigned here; they are signed with the upload key off-CI.
+      FOCUSLOCK_UNSIGNED_RELEASE: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Unit tests + debug APK + release APK/AAB
+        id: build
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug assembleRelease bundleRelease 2>&1 | tee build.log
+
+      - name: Collect outputs
+        if: always()
+        run: |
+          mkdir -p out
+          cp build.log out/build.log || true
+          grep -nE "^e: |error:|FAILED|BUILD (SUCCESSFUL|FAILED)" build.log > out/errors.txt || true
+          grep -nE -A15 "What went wrong" build.log >> out/errors.txt || true
+          cp app/build/outputs/apk/debug/*.apk out/FocusLock-debug.apk 2>/dev/null || true
+          cp app/build/outputs/apk/release/*.apk out/FocusLock-release-unsigned.apk 2>/dev/null || true
+          cp app/build/outputs/bundle/release/*.aab out/FocusLock-release-unsigned.aab 2>/dev/null || true
+          if [ -d app/build/reports/tests ]; then tar czf out/test-reports.tgz -C app/build/reports tests; fi
+          echo "commit=${{ github.sha }} outcome=${{ steps.build.outcome }} run=${{ github.run_number }}" > out/status.txt
+          ls -la out
+
+      - name: Publish "latest-build" release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest-build --yes --cleanup-tag || true
+          gh release create latest-build out/* \
+            --prerelease \
+            --target "${{ github.sha }}" \
+            --title "Latest CI build #${{ github.run_number }} (${{ steps.build.outcome }})" \
+            --notes "Commit ${{ github.sha }} — build ${{ steps.build.outcome }}. FocusLock-debug.apk installs directly on a phone. The AAB is unsigned and must be signed with the upload key before uploading to Google Play."
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focuslock-build
+          path: out/
+          if-no-files-found: warn

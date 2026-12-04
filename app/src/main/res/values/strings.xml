@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusLock</string>
+    <string name="accessibility_service_label">FocusLock app blocker</string>
+    <string name="accessibility_service_description">FocusLock uses this service only to detect which app you open, so it can show the block screen when an app has used up its daily limit or is not allowed during Focus Mode. It does not read screen content, text you type, or anything inside other apps, and nothing leaves your phone.</string>
+</resources>
